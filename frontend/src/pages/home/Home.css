@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+.home {
+  font-family: Montserrat;
+}
+
+
+.home-hero {
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+}
+
+.hero-chenar {
+  position: absolute;
+  left: 2%;
+  top: 4%;
+  width: 96%;
+  height: 93%;
+}
+
+.hero-turtle {
+  position: absolute;
+  left: 9%;
+  top: 6%;
+  width: 25%;
+}
+
+.hero-persoane {
+  position: absolute;
+  left: 9%;
+  bottom: -2%;
+  width: 37%;
+}
+
+.hero-selfiestick {
+  position: absolute;
+  right: 1%;
+  top: 3%;
+  width: 35%;
+}
+
+.hero-logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-logo-it {
+  width: 200px;
+}
+
+.hero-logo-vlogs {
+  width: 300px;
+  margin-top: 20px;
+}
+
+
+.home-banner {
+  background-color: #2B4ED6;
+  padding: 35px 300px;
+}
+
+.home-banner p {
+  margin: 0;
+  color: white;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+
+.home-bottom {
+  position: relative;
+  height: 680px;
+  overflow: hidden;
+}
+
+.bottom-selfiestick {
+  position: absolute;
+  left: 10%;
+  top: 4%;
+  width: 32%;
+  rotate: 30deg;
+}
+
+.bottom-turtle {
+  position: absolute;
+  left: 48%;
+  top: 2%;
+  width: 26%;
+}
+
+.bottom-persoane {
+  position: absolute;
+  right: -12%;
+  bottom: -8%;
+  width: 40%;
+  rotate: -20deg;
+}
+
+.home-socials {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.home-socials img {
+  width: 300px;
+}

@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+.signup-page {
+  position: relative;
+  height: 830px;
+  overflow: hidden;
+  font-family: Montserrat;
+}
+
+.signup-turtle {
+  position: absolute;
+  left: 9%;
+  top: 5%;
+  width: 23%;
+}
+
+.signup-persoane {
+  position: absolute;
+  left: 9%;
+  top: 64%;
+  width: 38%;
+}
+
+.signup-selfiestick {
+  position: absolute;
+  right: -3%;
+  top: 4%;
+  width: 34%;
+}
+
+.signup-card {
+  position: absolute;
+  left: 32%;
+  top: 4%;
+  width: 520px;
+  padding: 30px 50px 40px;
+  border-radius: 15px;
+  background-color: #2B4ED6;
+  box-shadow: 0 4px 10px gray;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.signup-title {
+  margin: 0;
+  color: white;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.signup-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signup-button {
+  align-self: center;
+  margin-top: 20px;
+  width: 45%;
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  background-color: #322E33;
+  color: white;
+  font-family: Montserrat;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}

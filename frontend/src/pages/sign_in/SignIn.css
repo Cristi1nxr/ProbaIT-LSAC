@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+.signin-page {
+  position: relative;
+  height: 830px;
+  overflow: hidden;
+  font-family: Montserrat;
+}
+
+.signin-turtle {
+  position: absolute;
+  left: 9%;
+  top: 5%;
+  width: 23%;
+}
+
+.signin-persoane {
+  position: absolute;
+  left: 9%;
+  top: 64%;
+  width: 38%;
+}
+
+.signin-selfiestick {
+  position: absolute;
+  right: -3%;
+  top: 4%;
+  width: 34%;
+}
+
+.signin-card {
+  position: absolute;
+  left: 32%;
+  top: 4%;
+  width: 520px;
+  padding: 40px 70px;
+  border-radius: 15px;
+  background-color: #2B4ED6;
+  box-shadow: 0 4px 10px gray;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.signin-title {
+  margin: 0;
+  color: white;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.signin-inputs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.signin-button {
+  margin-top: 20px;
+  width: 60%;
+  height: 55px;
+  border: none;
+  border-radius: 8px;
+  background-color: #322E33;
+  color: white;
+  font-family: Montserrat;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signin-forgot {
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.signin-noaccount {
+  margin: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.signin-noaccount a {
+  color: #8FA8FF;
+}
