@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+.profile-page {
+  position: relative;
+  height: 830px;
+  overflow: hidden;
+  font-family: Montserrat;
+}
+
+.profile-turtle {
+  position: absolute;
+  left: 9%;
+  top: 5%;
+  width: 23%;
+}
+
+.profile-persoane {
+  position: absolute;
+  left: 9%;
+  top: 64%;
+  width: 38%;
+}
+
+.profile-selfiestick {
+  position: absolute;
+  right: -3%;
+  top: 4%;
+  width: 34%;
+}
+
+.profile-card {
+  position: absolute;
+  left: 14%;
+  top: 6%;
+  width: 72%;
+  height: 90%;
+  border-radius: 15px;
+  background-color: #2B4ED6;
+  box-shadow: 0 4px 10px gray;
+  color: white;
+  overflow: auto;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 25px 30px;
+  border-bottom: 1px solid #8FA8FF;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #D9D9D9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-avatar img {
+  width: 30px;
+}
+
+.profile-name {
+  margin: 0 0 15px 0;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.profile-subscribers {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 30px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4B4B4B;
+  color: white;
+  font-family: Montserrat;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.profile-filter-icon {
+  width: 20px;
+}
+
+.profile-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px;
+}
+
+.profile-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.profile-vlogs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 40px;
+  padding: 30px;
+}
+
+.vlog-card {
+  width: 28%;
+}
+
+.vlog-thumbnail {
+  height: 170px;
+  border: 3px solid #4B4B4B;
+  border-radius: 8px;
+  background-color: #D9D9D9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.vlog-thumbnail img {
+  width: 30px;
+}
+
+.vlog-title {
+  display: flex;
+  justify-content: space-between;
+}
+
+.vlog-title p {
+  overflow: hidden;
+  margin: 8px 0 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.vlog-dots {
+  cursor: pointer;
+}
+
+.vlog-views {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+}

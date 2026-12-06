@@ -1,0 +1,78 @@
+.videopopup-card {
+  position: absolute;
+  left: 22%;
+  top: 18%;
+  width: 56%;
+  padding: 20px;
+  border-radius: 15px;
+  background-color: #2B4ED6;
+  box-shadow: 0 4px 10px gray;
+  color: white;
+  font-family: Montserrat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.videopopup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  color: black;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.videopopup-top {
+  width: 100%;
+  display: flex;
+  gap: 30px;
+}
+
+.videopopup-video {
+  width: 45%;
+  height: 200px;
+  border-radius: 12px;
+  background-color: #4A6BFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.videopopup-video img {
+  width: 30px;
+}
+
+.videopopup-info {
+  width: 45%;
+  padding-top: 20px;
+}
+
+.videopopup-info p {
+  margin: 0 0 20px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #8FA8FF;
+  font-size: 16px;
+}
+
+.videopopup-info span {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.videopopup-delete {
+  width: 30%;
+  height: 45px;
+  border: none;
+  border-radius: 8px;
+  background-color: #322E33;
+  color: white;
+  font-family: Montserrat;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}

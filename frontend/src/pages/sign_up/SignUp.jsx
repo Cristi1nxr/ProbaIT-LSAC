@@ -11,7 +11,9 @@ import lockIcon from "../../assets/lock.svg"
 
 const server = "http://localhost:9999"
 
-export default function SignUpPage() {
+export default function SignUpPage(props) {
+  const { setPage } = props
+
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
   const [email, setEmail] = useState("")
@@ -29,6 +31,13 @@ export default function SignUpPage() {
       body: JSON.stringify({ name, phone, email, parola }),
     })
     console.log(raspuns.status)
+
+    if (raspuns.status === 200) {
+      alert("Cont creat! Acum te poti loga.")
+      setPage("signin")
+    } else {
+      alert("Exista deja un cont cu emailul asta")
+    }
   }
 
   return (

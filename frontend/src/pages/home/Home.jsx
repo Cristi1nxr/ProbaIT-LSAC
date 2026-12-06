@@ -7,10 +7,11 @@ import chenar from "../../assets/chenar.png"
 import vlogs from "../../assets/VLOGS.png"
 import socials from "../../assets/socials.png"
 
-export default function HomePage() {
+export default function HomePage(props) {
+  const { user } = props
+
   return (
     <div className="home">
-      {/* sectiunea de sus: testoasa, logo, selfie stick */}
       <section className="home-hero">
         <img src={chenar} className="hero-chenar" />
         <img src={turtle} className="hero-turtle" />
@@ -23,12 +24,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* banda albastra */}
       <section className="home-banner">
-        <p>Bine ai venit la platforma de vloguri a departamentului de IT!</p>
+        {user === "" && <p>Bine ai venit la platforma de vloguri a departamentului de IT!</p>}
+        {user !== "" && <p>Ai intrat în cont! Hatz cu vlog</p>}
       </section>
 
-      {/* sectiunea de jos */}
       <section className="home-bottom">
         <img src={selfiestick} className="bottom-selfiestick" />
         <img src={turtle} className="bottom-turtle" />
