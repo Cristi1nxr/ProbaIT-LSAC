@@ -1,3 +1,3 @@
 # ProbaIT-LSAC
 
-#Totul este pe branch-ul master
+Totul este pe branch-ul master
