@@ -1,7 +1,8 @@
 import "./Profile.css"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import CreatePost from "./create_post/CreatePost.jsx"
 import VideoPopup from "./video_popup/VideoPopup.jsx"
+import EditProfile from "./edit_profile/EditProfile.jsx"
 import turtle from "../../assets/turtle.png"
 import persoane from "../../assets/persoane.png"
 import selfiestick from "../../assets/selfiestick.png"
@@ -9,25 +10,38 @@ import camera from "../../assets/cameraicon.png"
 import play from "../../assets/iconplay.png"
 import filter from "../../assets/iconfilter.png"
 
-const vlogsDeProba = [
-  { id: 1, titlu: "Prima zi la LSAC", vizualizari: "120", descriere: "Cum a fost prima sedinta", tags: "LSAC" },
-  { id: 2, titlu: "Workshop de React", vizualizari: "85", descriere: "Am facut primul site", tags: "IT" },
-  { id: 3, titlu: "Hackathon 2026", vizualizari: "210", descriere: "24 de ore de cod", tags: "IT" },
-  { id: 4, titlu: "Teambuilding", vizualizari: "64", descriere: "Iesire cu echipa", tags: "LSAC" },
-  { id: 5, titlu: "Setup-ul meu", vizualizari: "47", descriere: "Ce folosesc ca sa programez", tags: "IT" },
-  { id: 6, titlu: "Proba de IT", vizualizari: "30", descriere: "Cum am facut proba", tags: "IT" },
-]
+const server = "http://localhost:9999"
 
 export default function ProfilePage(props) {
-  const { user } = props
+  const { user, userEmail, setUser, userPoza, setUserPoza } = props
 
   const [showCreatePost, setShowCreatePost] = useState(false)
-  const [vlogs, setVlogs] = useState(vlogsDeProba)
+  const [showEditProfile, setShowEditProfile] = useState(false)
+  const [vlogs, setVlogs] = useState([])
   const [vlogAles, setVlogAles] = useState(null)
 
-  function handleDelete() {
-    setVlogs(vlogs.filter((vlog) => vlog.id !== vlogAles.id))
+  async function incarcaVlogs() {
+    const raspuns = await fetch(server + "/vlogs-user", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ autor: userEmail }),
+    })
+    const date = await raspuns.json()
+    setVlogs(date)
+  }
+
+  useEffect(() => {
+    incarcaVlogs()
+  }, [])
+
+  async function handleDelete(id) {
+    await fetch(server + "/vlog-delete", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: id }),
+    })
     setVlogAles(null)
+    incarcaVlogs()
   }
 
   return (
@@ -36,19 +50,26 @@ export default function ProfilePage(props) {
       <img src={persoane} className="profile-persoane" />
       <img src={selfiestick} className="profile-selfiestick" />
 
-      {showCreatePost && <CreatePost setShowCreatePost={setShowCreatePost} />}
+      {showCreatePost && (
+        <CreatePost setShowCreatePost={setShowCreatePost} userEmail={userEmail} incarcaVlogs={incarcaVlogs} />
+      )}
 
-      {!showCreatePost && (
+      {showEditProfile && (
+        <EditProfile userEmail={userEmail} setUser={setUser} setUserPoza={setUserPoza} setShowEditProfile={setShowEditProfile} />
+      )}
+
+      {!showCreatePost && !showEditProfile && (
         <div className="profile-card">
           <div className="profile-header">
             <div className="profile-avatar">
-              <img src={camera} />
+              {!userPoza && <img src={camera} />}
+              {userPoza && <img src={userPoza} className="profile-poza" />}
             </div>
             <div>
               <p className="profile-name">{user}</p>
               <div className="profile-info">
                 <p className="profile-subscribers">Subscribers : 0</p>
-                <button className="profile-button">Edit Profile</button>
+                <button className="profile-button" onClick={() => setShowEditProfile(true)}>Edit Profile</button>
               </div>
             </div>
           </div>
@@ -64,8 +85,9 @@ export default function ProfilePage(props) {
           </div>
 
           <div className="profile-vlogs">
+            {vlogs.length === 0 && <p>Nu ai inca niciun vlog. Apasa pe Create Post.</p>}
             {vlogs.map((vlog) => (
-              <div className="vlog-card" key={vlog.id}>
+              <div className="vlog-card" key={vlog._id}>
                 <div className="vlog-thumbnail">
                   <img src={play} />
                 </div>

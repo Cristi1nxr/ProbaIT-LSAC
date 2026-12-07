@@ -1,5 +1,4 @@
 import "./VideoPopup.css"
-import play from "../../../assets/iconplay.png"
 
 export default function VideoPopup(props) {
   const { vlog, setVlogAles, handleDelete } = props
@@ -10,7 +9,7 @@ export default function VideoPopup(props) {
 
       <div className="videopopup-top">
         <div className="videopopup-video">
-          <img src={play} />
+          <iframe src={vlog.link.replace("/view", "/preview")}></iframe>
         </div>
 
         <div className="videopopup-info">
@@ -20,7 +19,7 @@ export default function VideoPopup(props) {
         </div>
       </div>
 
-      <button className="videopopup-delete" onClick={handleDelete}>Delete video</button>
+      <button className="videopopup-delete" onClick={() => handleDelete(vlog._id)}>Delete video</button>
     </div>
   )
 }

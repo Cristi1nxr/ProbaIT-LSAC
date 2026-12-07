@@ -10,7 +10,7 @@ import lockIcon from "../../assets/lock.svg"
 const server = "http://localhost:9999"
 
 export default function SignInPage(props) {
-  const { setPage, setUser } = props
+  const { setPage, setUser, setUserEmail, setUserPoza } = props
 
   const [email, setEmail] = useState("")
   const [parola, setParola] = useState("")
@@ -26,6 +26,8 @@ export default function SignInPage(props) {
     if (raspuns.status === 200) {
       const date = await raspuns.json()
       setUser(date.name)
+      setUserEmail(date.email)
+      setUserPoza(date.poza)
       setPage("home")
     } else {
       alert("Email sau parola gresita")
